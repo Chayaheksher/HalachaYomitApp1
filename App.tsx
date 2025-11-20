@@ -1,45 +1,45 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { I18nManager, View, Text } from 'react-native';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+// מסכים
+import HomeScreen from './src/screens/HomeScreen';
+import AboutScreen from './src/screens/AboutScreen';
+import ContactScreen from './src/screens/ContactScreen';
+import PrayScreen from './src/screens/PrayScreen';
+import MonthTestScreen from './src/screens/MonthTestScreen';
+import SplashScreen from './src/screens/SplashScreen';
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+// הפעלה מלאה של RTL – חייב להיות בחוץ
+I18nManager.allowRTL(true);
+I18nManager.forceRTL(true);
 
+// פונט גלובלי – לא דורס styles מקומיים!
+if (!Text.defaultProps) Text.defaultProps = {};
+Text.defaultProps.style = {
+  ...(Text.defaultProps.style || {}),
+  fontFamily: 'keter-yg'
+};
+
+const Stack = createNativeStackNavigator();
+
+export default function App() {
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View>
-  <h1>
-     שלוםםםםם
-    </h1>
-
+    <View style={{ flex: 1 }}>
+      <NavigationContainer>
+        <Stack.Navigator
+          initialRouteName="Splash"
+          screenOptions={{ headerShown: false, animation: 'none' }}
+        >
+          <Stack.Screen name="Splash" component={SplashScreen} />
+          <Stack.Screen name="ראשי" component={HomeScreen} />
+          <Stack.Screen name="אודות" component={AboutScreen} />
+          <Stack.Screen name="צור קשר" component={ContactScreen} />
+          <Stack.Screen name="תפילה" component={PrayScreen} />
+          <Stack.Screen name="מבחן חודשי" component={MonthTestScreen} />
+        </Stack.Navigator>
+      </NavigationContainer>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
-
-export default App;

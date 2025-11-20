@@ -1,0 +1,13 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "android/app/src/main/assets/fonts/AlefBold.ttf",
+      "sha1": "c0bb650735bbf74993d4b662fa54637154c894cf"
+    },
+    {
+      "path": "android/app/src/main/assets/fonts/KeterYGMedium.ttf",
+      "sha1": "2d4290929d002e5e3472f3aa1dfba56dd39c141e"
+    }
+  ]
+}
